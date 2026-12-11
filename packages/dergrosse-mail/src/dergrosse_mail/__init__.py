@@ -17,6 +17,7 @@ import smtplib
 import ssl
 from collections.abc import Mapping
 from email.message import EmailMessage
+from email.utils import formatdate, make_msgid, parseaddr
 from typing import Any
 
 import jinja2
@@ -64,6 +65,9 @@ class Mailer:
         mail["From"] = self.sender
         mail["To"] = to
         mail["Subject"] = subject
+        # Spam filters distrust a mail without these, and the SMTP server does not always add them.
+        mail["Date"] = formatdate(localtime=True)
+        mail["Message-ID"] = make_msgid(domain=parseaddr(self.sender)[1].partition("@")[2] or None)
         mail.set_content(self.templates.get_template(f"{template}.txt").render(**context))
         mail.add_alternative(self.templates.get_template(f"{template}.html").render(**context), subtype="html")
         html = mail.get_payload()[1]
