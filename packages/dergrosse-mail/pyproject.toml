@@ -1,0 +1,11 @@
+[project]
+name = "dergrosse-mail"
+version = "0.1.0"
+description = "Mail for dergrosse-net Apps: render an App's own templates and send them from its mailbox"
+license = "MIT"
+requires-python = ">=3.13"
+dependencies = ["jinja2>=3.1"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

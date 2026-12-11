@@ -1,0 +1,23 @@
+# Flow routing
+
+**The rule: a mattpocock skill over a custom one, always.** The kit adds a skill only where matt has nothing (platform wiring, repo init, cross-repo capture, product verification). `/ask-matt` is the generic index; this file carries only the dergrosse-net deltas.
+
+| Situation | Use | dergrosse-net delta |
+|---|---|---|
+| New feature / screen / app idea | `/grill-with-docs` → `/to-spec` | Before `/to-spec`: mockups before components ([design.md](design.md)) and name the agent surface — MCP verbs alongside screens ([ai-first.md](ai-first.md)) |
+| Behavior/state question mid-design | `/prototype` | — |
+| Multi-session build | `/to-spec` → `/to-tickets` → `/implement` (or `/implement-spec`) | Tracker is GitHub Issues (init already configured it) |
+| Review | `/code-review` (runs inside `/implement`) | Standards axis reads the kit-generated `CODING_STANDARDS.md` — conventions enforce themselves; no extra review pass |
+| Risky change, mid-ticket | focused lens subagent (proposal 03) | **On demand only, never routine** — `/implement` already reviews per ticket |
+| Ticket implementation closing (commit/PR) | `/simplify` (built-in), diff-scoped | Auto-triggered by hook at the boundary (proposal 07) — cleanup before review sees the code; never after individual edits |
+| After a build | `/retro` | Route findings by scope: app-family → `/kit-propose`, repo-local → this repo, universal → Cas's global rules |
+| Huge foggy effort | `/wayfinder` | Map + decision tickets land on this repo's GitHub Issues (init configured the tracker); when the map clears, hand off via `/to-spec` — never straight to `/implement` |
+| Incoming bug reports / requests (family & friends are real users) | `/triage` | The five labels already exist (init created them); tickets born from `/to-tickets` are agent-ready — never triage those |
+| Spare moment, codebase upkeep | `/improve-codebase-architecture` | A surfaced pattern that holds across the app family → `/kit-propose`; repo-local candidates → `/grill-with-docs` as usual |
+| Reading legwork / investigate a question | `/research` | For broad multi-source fact-checked reports, Cas may ask for the deep-research workflow instead — `/research` is the default: cited notes committed to the repo |
+| Steps only a human can do (provision a service, credentials, dashboards) | `/wizard` | Platform secrets never land in `.env` only — they go through the sops flow (ADR-0007, infra repo); the wizard script should write to the sops-encrypted env |
+| Hard bug | `/diagnosing-bugs` | — |
+| PR body | matt's `/pr` fires model-invoked | **Cas's global PR rules win on conflict**: lean, current-state only, no journey; take `/pr`'s smallest-visual and before/after evidence only when they orient a reviewer faster than prose |
+| Platform wiring | `/platform-app` (kit) | — |
+| Repo setup / kit update | `/dergrosse-init` (kit) | — |
+| Learning worth sharing | `/kit-propose` (kit) | `/retro` is the detector; offer independently only at a pause point when no retro ran |

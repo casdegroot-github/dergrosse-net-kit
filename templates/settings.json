@@ -1,0 +1,12 @@
+{
+  "_comment": "managed-by: dergrosse-net-kit — only these two keys are kit-managed; /dergrosse-init merges them into the repo's .claude/settings.json",
+  "extraKnownMarketplaces": {
+    "dergrosse-net-kit": {
+      "source": { "source": "github", "repo": "casdegroot-github/dergrosse-net-kit" }
+    }
+  },
+  "enabledPlugins": {
+    "dergrosse-net-kit@dergrosse-net-kit": true,
+    "mattpocock-skills@claude-plugins-official": true
+  }
+}

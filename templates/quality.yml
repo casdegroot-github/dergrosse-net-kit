@@ -1,0 +1,12 @@
+# managed-by: dergrosse-net-kit — duplication gate: fails only on clones NEW vs. the PR base (existing duplication is baseline)
+name: quality
+on: pull_request
+
+jobs:
+  duplication:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: npx jscpd --config .jscpd.json --fail-on-new-clones --baseline-from-ref origin/${{ github.base_ref }} .

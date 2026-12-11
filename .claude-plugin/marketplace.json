@@ -1,0 +1,11 @@
+{
+  "name": "dergrosse-net-kit",
+  "owner": { "name": "Cas de Groot" },
+  "plugins": [
+    {
+      "name": "dergrosse-net-kit",
+      "source": "./",
+      "description": "Shared flows, conventions, and platform knowledge for dergrosse-net apps"
+    }
+  ]
+}

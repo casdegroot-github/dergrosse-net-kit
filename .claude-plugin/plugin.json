@@ -1,0 +1,6 @@
+{
+  "name": "dergrosse-net-kit",
+  "description": "Shared flows, conventions, and platform knowledge for dergrosse-net apps",
+  "version": "0.1.0",
+  "author": { "name": "Cas de Groot" }
+}
