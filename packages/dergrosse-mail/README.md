@@ -7,17 +7,15 @@ renders and sends them.
   `EMAIL_SMTP_SECURITY` (`ssl` | `starttls` | `none`), `EMAIL_SMTP_USERNAME`, `EMAIL_SMTP_PASSWORD`
   (sops), `EMAIL_FROM` (`Leesvoer <leesvoer@dergrosse.ch>`). No host means mail is off.
 - **A mail** is a template pair in the App's own Jinja environment: `<name>.html` and `<name>.txt`.
-  Mail programs ignore stylesheets: write the HTML as tables with inline styles, and show images
-  as `cid:` (pass them as `Image`s, they are in the context as `images`).
+  Mail programs ignore stylesheets and block images from the web: write the HTML as tables with
+  inline styles, and show an image passed in `images` as `<img src="cid:<name>">`.
 
 ```python
-from dergrosse_mail import File, Image, Mailer, Settings
+from dergrosse_mail import Mailer
 
-mailer = Mailer(Settings.from_env(), templates)  # the App's jinja2.Environment
-logo = Image("image/png", logo_png)
-letter = mailer.compose("letter", to=address, subject="Your books", images=[logo],
-                        files=[File("book.epub", "application/epub+zip", data)], logo=logo.cid)
-await asyncio.to_thread(mailer.send, [letter])
+mailer = Mailer(templates)  # the App's jinja2.Environment; mailer.enabled is false without a host
+await mailer.send("letter", to=address, subject="Your books",
+                  images={"logo": logo_png}, files={"book.epub": data}, name="Oma")
 ```
 
 Install from an App's `pyproject.toml`:
