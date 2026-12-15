@@ -21,3 +21,23 @@
 | Platform wiring | `/platform-app` (kit) | — |
 | Repo setup / kit update | `/dergrosse-init` (kit) | — |
 | Learning worth sharing | `/kit-propose` (kit) | `/retro` is the detector; offer independently only at a pause point when no retro ran |
+
+## While iterating
+
+The table above starts work; this is the loop once it runs. Each round is one slice: build it, get it live, look at it, decide the next slice. A slice is done when it's live and checked, not when the code is written.
+
+Something new comes up mid-slice. Sort it before acting on it:
+
+| What came up | Where it goes |
+|---|---|
+| A correction to the slice (wrong label, a missed case) | Do it in the slice |
+| It changes a decision the spec made (interface, data shape, flow) | Pause the build, `/grill-with-docs` on that one decision, rewrite the spec in place, then carry on |
+| A new idea that doesn't block the slice | A GitHub issue; never into the current diff |
+| A platform question (deploy, sign-in, monitoring) | An ADR in the infra repo, in its own session; the app carries on the current way meanwhile |
+| "Is the AI's output good?" | The app's evals: change one thing, re-run, compare runs, not by eye |
+| Not sure what you want | `/prototype`, or options with a recommendation; decide once you've seen it |
+
+Keep the loop small:
+- One slice in build per app at a time, and one open design question; the rest wait as issues.
+- Each round ends by saying what is live, what was parked (with the issues), and the next slice.
+- Side sessions are for work that ends in its own PR; a question that only needs an answer stays in the main session.
