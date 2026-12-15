@@ -48,4 +48,6 @@ Something new comes up mid-slice. Sort it before acting on it:
 4. **Docs follow**: a changed decision is rewritten in the spec and gisted in the map's Decisions so far, in place, never appended.
 5. **Next**: the one unblocked ticket that moves the destination most, as one question for Cas.
 
-One ticket in progress per app, one open design question; the rest wait on the map. Side sessions are for work that ends in its own PR; a question that only needs an answer stays in the main session.
+**Parallel sessions, one ticket each.** The main session holds the map and does the checkpoints; tickets are built in their own sessions. Every unblocked ticket on the frontier may get a session at the same time, each in its own worktree, as long as no two touch the same files (then they go one after the other). One open design question at a time; the rest wait on the map.
+
+**A session stays inside its ticket.** Its brief is the ticket. When Cas or the work pulls it outside (another feature, a refactor nearby, a new idea), it says so in one line and parks it on the map, as the side-path guard does; it carries on only on Cas's "now". When its ticket is done (merged, the checkpoint run), the main session archives it; a session that has drifted is stopped and its useful part becomes a ticket.
