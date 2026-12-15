@@ -41,7 +41,11 @@ Something new comes up mid-slice. Sort it before acting on it:
 
 **The side-path guard.** Every new idea Cas brings while a ticket is in progress gets one line from the agent before anything else: *side path, parked as #N* (the default: a GitHub issue, then back to the ticket) or *this changes the current ticket* (then the table above). It starts work on a side path only when Cas says "now", and never opens a session for one unasked.
 
-Keep the loop small:
-- One slice in build per app at a time, and one open design question; the rest wait as issues.
-- Each round ends by saying what is live, what was parked (with the issues), and the next slice.
-- Side sessions are for work that ends in its own PR; a question that only needs an answer stays in the main session.
+**The checkpoint.** Every ticket ends with one, before the next starts; it is what keeps the work prioritised and in check. The agent does it and shows it in a few lines:
+1. **Destination**: the map's Destination line (`/wayfinder`), and whether this ticket moved toward it.
+2. **Live**: what is live and checked now.
+3. **Parked since the last checkpoint**, triaged (`/triage`): dropped, a ticket under the map, the map's Not yet specified, or Out of scope.
+4. **Docs follow**: a changed decision is rewritten in the spec and gisted in the map's Decisions so far, in place, never appended.
+5. **Next**: the one unblocked ticket that moves the destination most, as one question for Cas.
+
+One ticket in progress per app, one open design question; the rest wait on the map. Side sessions are for work that ends in its own PR; a question that only needs an answer stays in the main session.
