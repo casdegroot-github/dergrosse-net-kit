@@ -1,0 +1,33 @@
+{
+  "name": "@casdegroot-github/monitoring",
+  "version": "0.1.0",
+  "description": "Logs and metrics for dergrosse-net's Next.js apps: pino to stdout for Loki, prom-client for Prometheus.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/casdegroot-github/dergrosse-net-kit",
+    "directory": "packages/monitoring"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "pino": "^10.4.0",
+    "prom-client": "^15.1.3"
+  }
+}

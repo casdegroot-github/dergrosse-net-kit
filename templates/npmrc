@@ -1,0 +1,3 @@
+# managed-by: dergrosse-net-kit — the kit's packages (infra ADR-0020); NODE_AUTH_TOKEN is a GitHub token with read:packages
+@casdegroot-github:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}

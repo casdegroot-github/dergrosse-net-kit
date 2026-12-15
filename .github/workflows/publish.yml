@@ -1,0 +1,40 @@
+# Publishes each TypeScript package to GitHub Packages (infra repo ADR-0020) when its version in
+# package.json isn't published yet; a change ships by raising that version.
+name: publish
+on:
+  push:
+    branches: [main]
+    paths: ["packages/**", "package.json", "package-lock.json"]
+  pull_request:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  check-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: "@casdegroot-github"
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Publish new versions
+        if: github.event_name == 'push'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for dir in packages/auth packages/monitoring; do
+            name=$(node -p "require('./$dir/package.json').name")
+            version=$(node -p "require('./$dir/package.json').version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is published"
+            else
+              npm publish --workspace "$dir"
+            fi
+          done

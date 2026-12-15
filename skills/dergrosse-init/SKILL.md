@@ -17,7 +17,8 @@ Materialize the kit's per-repo files into the current app repo. Idempotent: re-r
    - `AGENTS.md` ← `templates/AGENTS.stub.md` — includes the `## Agent skills` block, so `/setup-matt-pocock-skills` never needs to run here
    - `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, `docs/agents/triage-labels.md` ← matt-skills seeds (tracker = GitHub Issues, single-context domain docs, default labels); create missing labels with `gh label create`
    - `CODING_STANDARDS.md` ← generated from the kit's `conventions/` (repo-local so `/code-review`'s standards search finds it)
-   - `.github/workflows/ci.yml` ← `templates/ci.yml` (Actions → GHCR per ADR-0008)
+   - `.github/workflows/ci.yml` ← `templates/ci.yml` (Actions → GHCR per ADR-0008; checks and a production build first)
+   - `Dockerfile` ← `templates/Dockerfile.next`, and `.npmrc` ← `templates/npmrc` (the kit's packages from GitHub Packages, infra ADR-0020)
    - `.github/workflows/quality.yml` + `.jscpd.json` ← duplication gate (fails only on *new* clones vs. the PR base)
    - `.claude/settings.json` ← merge the keys from `templates/settings.json` (only `extraKnownMarketplaces` and `enabledPlugins` entries are managed, never the whole file)
 4. **Report**: the final table (target → action taken), labels created, conflicts with reasons, and "restart the session to load newly enabled plugins" when settings changed.
