@@ -39,6 +39,8 @@ Something new comes up mid-slice. Sort it before acting on it:
 | "Is the AI's output good?" | The app's evals: change one thing, re-run, compare runs, not by eye |
 | Not sure what you want | `/prototype`, or options with a recommendation; decide once you've seen it |
 
+**The side-path guard.** Every new idea Cas brings while a ticket is in progress gets one line from the agent before anything else: *side path, parked as #N* (the default: a GitHub issue, then back to the ticket) or *this changes the current ticket* (then the table above). It starts work on a side path only when Cas says "now", and never opens a session for one unasked.
+
 Keep the loop small:
 - One slice in build per app at a time, and one open design question; the rest wait as issues.
 - Each round ends by saying what is live, what was parked (with the issues), and the next slice.
