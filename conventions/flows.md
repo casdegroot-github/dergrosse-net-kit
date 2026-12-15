@@ -1,5 +1,7 @@
 # Flow routing
 
+**Cas doesn't type the skills; the agent runs the flow.** Most of matt's flow skills (`/grill-with-docs`, `/to-spec`, `/to-tickets`, `/implement`, `/retro`, …) are typed-only (`disable-model-invocation`), so the harness leaves them out of the agent's skill list; they are installed all the same (the plugin's `.claude-plugin/plugin.json`). When a row below fits, the agent says which skill it is following, reads that skill's `SKILL.md` from the installed plugin and follows it. It stops only where the skill itself waits for Cas: approving a spec, the ticket breakdown, a merge.
+
 **The rule: a mattpocock skill over a custom one, always.** The kit adds a skill only where matt has nothing (platform wiring, repo init, cross-repo capture, product verification). `/ask-matt` is the generic index; this file carries only the dergrosse-net deltas.
 
 | Situation | Use | dergrosse-net delta |
@@ -24,7 +26,7 @@
 
 ## While iterating
 
-The table above starts work; this is the loop once it runs. Each round is one slice: build it, get it live, look at it, decide the next slice. A slice is done when it's live and checked, not when the code is written.
+The table above starts work; this is the loop once it runs. matt's loop is per ticket: `/to-tickets` cuts the spec into tracer-bullet slices (each demoable alone, sized for one fresh session, with blocking edges), then `/implement` one ticket per session, which never reopens the plan, then `/retro`. Here a round is one such ticket: build it, get it live, look at it, decide the next. A slice is done when it's live and checked, not when the code is written.
 
 Something new comes up mid-slice. Sort it before acting on it:
 
