@@ -1,0 +1,27 @@
+# managed-by: dergrosse-net-kit — a Next.js App on dergrosse-net (infra ADR-0020): standalone build,
+# Drizzle migrations at start, non-root. Needs `output: "standalone"` in next.config.
+FROM node:24-bookworm-slim AS deps
+WORKDIR /app
+COPY package.json package-lock.json .npmrc ./
+# The kit's packages come from GitHub Packages; the token is a build secret, never a layer.
+RUN --mount=type=secret,id=npm_token NODE_AUTH_TOKEN=$(cat /run/secrets/npm_token) npm ci
+
+FROM node:24-bookworm-slim AS build
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN npx next build
+
+FROM node:24-bookworm-slim
+WORKDIR /app
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
+COPY --from=build /app/.next/standalone ./
+COPY --from=build /app/.next/static ./.next/static
+COPY --from=build /app/public ./public
+# Migrations run before the server: drizzle/ holds them, scripts/migrate.mjs applies them.
+COPY --from=build /app/drizzle ./drizzle
+COPY --from=build /app/scripts/migrate.mjs ./scripts/migrate.mjs
+USER node
+EXPOSE 3000
+CMD ["sh", "-c", "node scripts/migrate.mjs && exec node server.js"]

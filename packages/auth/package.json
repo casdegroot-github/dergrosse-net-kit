@@ -1,0 +1,35 @@
+{
+  "name": "@casdegroot-github/auth",
+  "version": "0.1.0",
+  "description": "Sign-in for dergrosse-net Next.js Apps through Authentik OIDC, on Better Auth",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./middleware": { "types": "./dist/middleware.d.ts", "default": "./dist/middleware.js" }
+  },
+  "files": ["dist"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/casdegroot-github/dergrosse-net-kit.git",
+    "directory": "packages/auth"
+  },
+  "publishConfig": { "registry": "https://npm.pkg.github.com" },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "better-auth": "^1.7.30",
+    "zod": "^4.1.0"
+  },
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0"
+  },
+  "devDependencies": {
+    "jose": "^6.2.3",
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  }
+}

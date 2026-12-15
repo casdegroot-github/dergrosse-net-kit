@@ -10,8 +10,8 @@ Put an app onto dergrosse-net, or change how it's wired in. The contract and its
 ## Steps
 
 1. **Slug first**: the app needs one slug, used in every layer (subdomain, `/srv/<slug>/`, compose project, GHCR image, Authentik app, monitoring label). Check or add it in the infra repo's `docs/naming.md`.
-2. **Follow the contract walkthrough**: the `_template/` stack + README in the infra repo (during spec phase at `.scratch/server-spec/prototypes/12-platform-contract/_template/`; it moves to its build home when the platform is built — search the infra repo for `_template` if the path has moved). Declare the app's needs; the platform guarantees route+TLS, SSO, deploy-from-push, secrets, DB, backups, observability.
-3. **Kit conventions on top**: the MCP service slot is **default-on** (ai-first convention) via the FastMCP OIDC-proxy pattern (ADR-0011); AI calls go through LiteLLM role aliases with the app's virtual key.
+2. **Follow the infra repo's `add-app` skill** (`.claude/skills/add-app/SKILL.md`), with `stacks/canary/` as the example stack: route and exposure class, its own Postgres, secrets, Komodo declaration, backups, health and metrics labels.
+3. **Kit conventions on top**: the MCP service slot is **default-on** (ai-first convention) via the FastMCP OIDC-proxy pattern (ADR-0011); AI calls go through LiteLLM role aliases with the app's virtual key. The app itself is TypeScript on the kit's packages (infra ADR-0020): `/dergrosse-init` brings the CI, Dockerfile and `.npmrc`.
 4. **Land it**: the filled-in contract and compose files go into the infra repo as a PR (compose files are canonical there — never Komodo-only glue, ADR-0002).
 
 Done when the contract PR is merged and the app (or changed wiring) is reachable on the platform.
